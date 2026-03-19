@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ payment.id }} - uSipipo{% endblock %}
+
+{% block content %}
+<div class="payment-detail">
+    <h2>💳 Pago en Proceso</h2>
+
+    <div class="payment-info">
+        <div class="info-row">
+            <span class="label">ID:</span>
+            <span class="value">{{ payment.id }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Monto:</span>
+            <span class="value">${{ payment.amount_usd }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">GB:</span>
+            <span class="value">{{ payment.gb_purchased }} GB</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Estado:</span>
+            <span class="value">{{ payment.status }}</span>
+        </div>
+    </div>
+
+    <div class="qr-section">
+        <h3>Escanea para Pagar</h3>
+        <img src="{{ payment.qr_code_url }}" alt="QR Code" class="qr-code">
+        <p><strong>Dirección:</strong></p>
+        <code class="address">{{ payment.wallet_address }}</code>
+        <button class="btn btn-sm" onclick="navigator.clipboard.writeText(`{{ payment.wallet_address }}`)">
+            📋 Copiar
+        </button>
+    </div>
+
+    <div class="form-actions">
+        <a href="/dashboard" class="btn btn-secondary">Volver al Dashboard</a>
+    </div>
+</div>
+{% endblock %}

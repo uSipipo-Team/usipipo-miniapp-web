@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - uSipipo{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>👋 Hola, {{ user.first_name }}</h1>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-value">{{ usage.balance_gb }} GB</div>
+            <div class="stat-label">Saldo Disponible</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-value">{{ usage.usage_percentage }}%</div>
+            <div class="stat-label">Consumo</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔑</div>
+            <div class="stat-value">{{ keys|length }}</div>
+            <div class="stat-label">Claves Activas</div>
+        </div>
+    </div>
+
+    <!-- Keys List -->
+    <section class="keys-section">
+        <h2>Mis Claves VPN</h2>
+        {% if keys %}
+            <div class="keys-list">
+                {% for key in keys %}
+                <div class="key-card">
+                    <div class="key-header">
+                        <span class="key-name">{{ key.name }}</span>
+                        <span class="key-type {{ key.vpn_type }}">{{ key.vpn_type }}</span>
+                    </div>
+                    <div class="key-stats">
+                        <span>📊 {{ key.data_used_gb }}/{{ key.data_limit_gb }} GB</span>
+                        <span>🟢 {{ key.status }}</span>
+                    </div>
+                    <div class="key-actions">
+                        <a href="/keys/{{ key.id }}" class="btn btn-sm">Ver</a>
+                        <button class="btn btn-sm btn-danger" data-key-id="{{ key.id }}">Eliminar</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No tienes claves VPN. <a href="/keys/new">Crear primera clave</a></p>
+        {% endif %}
+    </section>
+
+    <a href="/payments/buy" class="btn btn-primary btn-block">💰 Comprar más GB</a>
+</div>
+{% endblock %}

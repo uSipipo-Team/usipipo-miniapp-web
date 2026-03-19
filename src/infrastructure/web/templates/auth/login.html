@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Login - uSipipo{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h1>🚀 uSipipo VPN</h1>
+    <p>Inicia sesión con Telegram</p>
+
+    <form action="/auth/telegram" method="POST" id="login-form">
+        <input type="hidden" name="init_data" id="init_data">
+        <button type="submit" class="btn btn-primary" id="telegram-login">
+            🔐 Iniciar con Telegram
+        </button>
+    </form>
+</div>
+
+<script>
+    // Telegram WebApp
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+
+    document.getElementById('telegram-login').addEventListener('click', function() {
+        const initData = tg.initData;
+        if (initData) {
+            document.getElementById('init_data').value = initData;
+            document.getElementById('login-form').submit();
+        } else {
+            alert('No se pudo obtener datos de Telegram');
+        }
+    });
+</script>
+{% endblock %}

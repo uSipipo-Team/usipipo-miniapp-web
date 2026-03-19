@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ key.name }} - uSipipo{% endblock %}
+
+{% block content %}
+<div class="key-detail">
+    <h2>🔑 {{ key.name }}</h2>
+
+    <div class="key-info">
+        <div class="info-row">
+            <span class="label">Tipo:</span>
+            <span class="value">{{ key.vpn_type }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Estado:</span>
+            <span class="value">{{ key.status }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Datos:</span>
+            <span class="value">{{ key.data_used_gb }} / {{ key.data_limit_gb }} GB</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Creado:</span>
+            <span class="value">{{ key.created_at }}</span>
+        </div>
+    </div>
+
+    <div class="config-section">
+        <h3>Configuración</h3>
+        <pre><code>{{ config }}</code></pre>
+        <button class="btn btn-primary" onclick="navigator.clipboard.writeText(`{{ config }}`)">
+            📋 Copiar Config
+        </button>
+    </div>
+
+    <div class="form-actions">
+        <a href="/dashboard" class="btn btn-secondary">Volver</a>
+        <button class="btn btn-danger" onclick="deleteKey('{{ key.id }}')">Eliminar</button>
+    </div>
+</div>
+
+<script>
+    function deleteKey(keyId) {
+        if (confirm('¿Estás seguro de eliminar esta clave?')) {
+            fetch(`/keys/${keyId}`, { method: 'DELETE' })
+                .then(() => window.location.href = '/dashboard');
+        }
+    }
+</script>
+{% endblock %}

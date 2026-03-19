@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva Clave - uSipipo{% endblock %}
+
+{% block content %}
+<div class="new-key">
+    <h2>🔑 Nueva Clave VPN</h2>
+
+    <form action="/keys/" method="POST">
+        <div class="form-group">
+            <label for="name">Nombre:</label>
+            <input type="text" id="name" name="name" required placeholder="Ej: Mi iPhone">
+        </div>
+
+        <div class="form-group">
+            <label for="vpn_type">Tipo de VPN:</label>
+            <select id="vpn_type" name="vpn_type">
+                <option value="wireguard">WireGuard</option>
+                <option value="outline">Outline</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="data_limit_gb">Límite de Datos (GB):</label>
+            <input type="number" id="data_limit_gb" name="data_limit_gb" value="5.0" min="0.1" max="100" step="0.1">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Crear Clave</button>
+            <a href="/dashboard" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Comprar GB - uSipipo{% endblock %}
+
+{% block content %}
+<div class="buy-gb">
+    <h2>💰 Comprar GB Adicionales</h2>
+
+    <div class="balance-info">
+        <p>Saldo actual: <strong>{{ usage.balance_gb }} GB</strong></p>
+    </div>
+
+    <div class="plans">
+        <div class="plan-card">
+            <h3>10 GB</h3>
+            <div class="price">$5.00</div>
+            <form action="/payments/crypto" method="POST">
+                <input type="hidden" name="amount_usd" value="5.0">
+                <input type="hidden" name="gb_purchased" value="10.0">
+                <button type="submit" class="btn btn-primary">Comprar con Crypto</button>
+            </form>
+        </div>
+
+        <div class="plan-card">
+            <h3>50 GB</h3>
+            <div class="price">$20.00</div>
+            <form action="/payments/crypto" method="POST">
+                <input type="hidden" name="amount_usd" value="20.0">
+                <input type="hidden" name="gb_purchased" value="50.0">
+                <button type="submit" class="btn btn-primary">Comprar con Crypto</button>
+            </form>
+        </div>
+
+        <div class="plan-card">
+            <h3>100 GB</h3>
+            <div class="price">$35.00</div>
+            <form action="/payments/crypto" method="POST">
+                <input type="hidden" name="amount_usd" value="35.0">
+                <input type="hidden" name="gb_purchased" value="100.0">
+                <button type="submit" class="btn btn-primary">Comprar con Crypto</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
